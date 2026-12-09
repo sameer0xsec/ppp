@@ -1,70 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fetch API Example</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 30px;
-        }
-        button {
-            padding: 8px 14px;
-            font-size: 14px;
-            cursor: pointer;
-        }
-        .user-card {
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
-            padding: 10px 14px;
-            margin-top: 10px;
-            max-width: 420px;
-            background: #f9fafb;
-        }
-    </style>
 </head>
 <body>
     <h2>User Details</h2>
     <button onclick="getData()">Get Users</button>
     <div id="result"></div>
-
     <script>
         function getData() {
-            const resultDiv = document.getElementById("result");
-            resultDiv.textContent = "Loading users...";
-
             fetch("https://jsonplaceholder.typicode.com/users")
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error("HTTP error: " + response.status);
-                    }
-                    return response.json();
-                })
-                .then(data => {
-                    resultDiv.innerHTML = "";
-                    data.forEach(user => {
-                        const card = document.createElement("div");
-                        card.className = "user-card";
-
-                        const nameEl = document.createElement("strong");
-                        nameEl.textContent = user.name + " (@" + user.username + ")";
-
-                        const emailEl = document.createElement("div");
-                        emailEl.textContent = "Email: " + user.email;
-
-                        const companyEl = document.createElement("div");
-                        companyEl.textContent = "Company: " + (user.company ? user.company.name : "N/A");
-
-                        card.appendChild(nameEl);
-                        card.appendChild(emailEl);
-                        card.appendChild(companyEl);
-                        resultDiv.appendChild(card);
-                    });
-                })
-                .catch(error => {
-                    resultDiv.textContent = "Failed to fetch users: " + error.message;
+            .then(response => response.json())
+            .then(data => {
+                let output = "";
+                data.forEach(user => {
+                    output += "<p>" + user.name + "</p>";
                 });
+                document.getElementById("result").innerHTML = output;
+            });
         }
     </script>
 </body>

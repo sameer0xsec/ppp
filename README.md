@@ -57,21 +57,21 @@ Implementations of the Computer Networks (Java) and Web Programming (HTML / Java
 
 ## Web Programming Lab Programs (HTML / JS / PHP / MySQL)
 
-1. **Interactive Image Slider / Carousel** — [`image-slider/index.html`](image-slider/index.html)
-   - Demonstrates JavaScript events (`onclick`, `onmouseover`, `onchange`, `onsubmit`) and timers (`setTimeout`, `setInterval`) with bundled sample slides (`image1.jpg`–`image3.jpg`).
+1. **Simple Image Slider** — [`image-slider/index.html`](image-slider/index.html)
+   - Demonstrates JavaScript events (`onclick`, `onmouseover`, `onchange`) and timers (`setTimeout`, `setInterval`) with bundled slide images (`image1.jpg`–`image3.jpg`).
    - Run: open `image-slider/index.html` in a browser (or serve with `python3 -m http.server`).
 
 2. **Simple Quiz Application** — [`quiz-app/index.html`](quiz-app/index.html)
-   - Implements a multiple-choice quiz using JavaScript functions, arrays, objects, timed transitions, double-click prevention, and a restart option.
+   - Implements a multiple-choice quiz using JavaScript functions, arrays, and objects.
    - Run: open `quiz-app/index.html` in a browser.
 
-3. **Fetch API User Directory** — [`fetch-api-users/index.html`](fetch-api-users/index.html)
-   - Fetches and renders user records dynamically from `https://jsonplaceholder.typicode.com/users` via the Fetch API without reloading the page.
+3. **Fetch API Example** — [`fetch-api-users/index.html`](fetch-api-users/index.html)
+   - Fetches and displays user names from `https://jsonplaceholder.typicode.com/users` via the Fetch API without reloading the page.
    - Run: open `fetch-api-users/index.html` in a browser.
 
 4. **PHP & MySQL Student CRUD** — [`student-crud-php/`](student-crud-php/)
    - [`schema.sql`](student-crud-php/schema.sql) creates the `college` database and `student` table with an initial record.
-   - [`index.php`](student-crud-php/index.php) performs Create, Read, Update, and Delete operations using `mysqli` prepared statements.
+   - [`index.php`](student-crud-php/index.php) performs Create, Read, Update, and Delete operations on the `student` table using `mysqli`.
    - Run:
      ```bash
      mysql -u root < student-crud-php/schema.sql

@@ -1,144 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simple Quiz</title>
-    <style>
-        body {
-            background-color: lightblue;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            margin-top: 40px;
-        }
-        .quiz-box {
-            background: #ffffff;
-            display: inline-block;
-            padding: 24px 32px;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-            max-width: 460px;
-            width: 90%;
-        }
-        button {
-            display: block;
-            width: 100%;
-            margin: 8px 0;
-            padding: 10px;
-            font-size: 15px;
-            cursor: pointer;
-        }
-        #restartBtn {
-            display: none;
-            background-color: #2563eb;
-            color: #ffffff;
-            border: none;
-            border-radius: 4px;
-        }
-    </style>
 </head>
 <body>
-    <div class="quiz-box">
-        <h2>Simple Quiz Application</h2>
-        <p id="progress"></p>
-        <p id="question"></p>
-
-        <div id="optionsContainer">
-            <button onclick="checkAnswer(0)" id="option0"></button>
-            <button onclick="checkAnswer(1)" id="option1"></button>
-            <button onclick="checkAnswer(2)" id="option2"></button>
-            <button onclick="checkAnswer(3)" id="option3"></button>
-        </div>
-
-        <h3 id="result"></h3>
-        <button id="restartBtn" onclick="restartQuiz()">Restart Quiz</button>
-    </div>
-
-    <script>
-        // Array of quiz question objects
-        const quiz = [
-            {
-                question: "Which language is used to create web pages?",
-                options: ["Java", "HTML", "Python", "C++"],
-                answer: 1
-            },
-            {
-                question: "Which language is used to add interactivity to a web page?",
-                options: ["HTML", "CSS", "JavaScript", "SQL"],
-                answer: 2
-            },
-            {
-                question: "Which symbol is used for a single-line comment in JavaScript?",
-                options: ["//", "##", "<!--", "**"],
-                answer: 0
-            }
-        ];
-
-        let currentQuestion = 0;
-        let score = 0;
-        let isLocked = false;
-
-        function showQuestion() {
-            isLocked = false;
-            const q = quiz[currentQuestion];
-            document.getElementById("progress").textContent =
-                "Question " + (currentQuestion + 1) + " of " + quiz.length;
-            document.getElementById("question").textContent = q.question;
-            document.getElementById("result").textContent = "";
-
-            for (let i = 0; i < 4; i++) {
-                const btn = document.getElementById("option" + i);
-                btn.textContent = q.options[i];
-                btn.disabled = false;
-            }
-        }
-
-        function checkAnswer(choice) {
-            if (isLocked) {
-                return;
-            }
-            isLocked = true;
-
-            for (let i = 0; i < 4; i++) {
-                document.getElementById("option" + i).disabled = true;
-            }
-
-            const resultEl = document.getElementById("result");
-            if (choice === quiz[currentQuestion].answer) {
-                score++;
-                resultEl.textContent = "Correct!";
-                resultEl.style.color = "green";
-            } else {
-                resultEl.textContent = "Wrong!";
-                resultEl.style.color = "red";
-            }
-
-            currentQuestion++;
-
-            if (currentQuestion < quiz.length) {
-                setTimeout(showQuestion, 1000);
-            } else {
-                setTimeout(function() {
-                    document.getElementById("progress").textContent = "";
-                    document.getElementById("question").textContent = "Quiz Completed!";
-                    document.getElementById("optionsContainer").style.display = "none";
-                    resultEl.style.color = "#111827";
-                    resultEl.textContent = "Your Score: " + score + " / " + quiz.length;
-                    document.getElementById("restartBtn").style.display = "block";
-                }, 1000);
-            }
-        }
-
-        function restartQuiz() {
-            currentQuestion = 0;
-            score = 0;
-            document.getElementById("optionsContainer").style.display = "block";
-            document.getElementById("restartBtn").style.display = "none";
-            showQuestion();
-        }
-
-        // Display first question on load
-        showQuestion();
-    </script>
+<body style="background-color: lightblue;">
+<h2>Simple Quiz Application</h2>
+<p id="question"></p>
+<button onclick="checkAnswer(0)" id="option0"></button>
+<button onclick="checkAnswer(1)" id="option1"></button>
+<button onclick="checkAnswer(2)" id="option2"></button>
+<button onclick="checkAnswer(3)" id="option3"></button>
+<h3 id="result"></h3>
+<script>
+// Array of quiz questions
+let quiz = [
+    {
+        question: "Which language is used to create web pages?",
+        options: ["Java", "HTML", "Python", "C++"],
+        answer: 1
+    },
+    {
+        question: "Which language is used to add interactivity to a web page?",
+        options: ["HTML", "CSS", "JavaScript", "SQL"],
+        answer: 2
+    },
+    {
+        question: "Which symbol is used for a comment in JavaScript?",
+        options: ["//", "##", "<!--", "**"],
+        answer: 0
+    }
+];
+let currentQuestion = 0;
+let score = 0;
+// Function to display question
+function showQuestion() {
+    let q = quiz[currentQuestion];
+    document.getElementById("question").innerHTML = q.question;
+    document.getElementById("option0").innerHTML = q.options[0];
+    document.getElementById("option1").innerHTML = q.options[1];
+    document.getElementById("option2").innerHTML = q.options[2];
+    document.getElementById("option3").innerHTML = q.options[3];
+}
+// Function to check answer
+function checkAnswer(choice) {
+    if (choice == quiz[currentQuestion].answer) {
+        score++;
+        document.getElementById("result").innerHTML = "Correct!";
+    } 
+    else {
+        document.getElementById("result").innerHTML = "Wrong!";
+    }
+    currentQuestion++;
+    if (currentQuestion < quiz.length) {
+        setTimeout(showQuestion, 1000);
+    } 
+    else {
+        setTimeout(function() {
+            document.getElementById("question").innerHTML =
+                "Quiz Completed!";
+            
+            document.getElementById("result").innerHTML =
+                "Your Score: " + score + " / " + quiz.length;
+        }, 1000);
+    }
+}
+// Display first question
+showQuestion();
+</script>
 </body>
 </html>

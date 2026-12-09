@@ -1,139 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simple Image Slider</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            margin-top: 30px;
-        }
-        img {
-            border: 2px solid #333;
-            border-radius: 6px;
-        }
-        button, select, input {
-            padding: 6px 10px;
-            margin: 4px;
-            font-size: 14px;
-        }
-    </style>
 </head>
 <body>
-    <h2>My Image Slider</h2>
-
-    <img id="myImage" src="image1.jpg" width="300" height="200" alt="Slide 1"
-         onmouseover="mouseOver()" onmouseout="mouseOut()">
-    <br><br>
-
-    <!-- onclick event -->
-    <button onclick="previous()">Previous</button>
-    <button onclick="next()">Next</button>
-    <button id="toggleBtn" onclick="toggleAutoSlide()">Pause Auto</button>
-    <br><br>
-
-    <!-- onchange event -->
-    <label for="imageSelect">Select Image:</label>
-    <select id="imageSelect" onchange="changeImage(this.value)">
-        <option value="image1.jpg">Image 1</option>
-        <option value="image2.jpg">Image 2</option>
-        <option value="image3.jpg">Image 3</option>
-    </select>
-    <br><br>
-
-    <!-- onsubmit event -->
-    <form onsubmit="jumpToSlide(event)">
-        <label for="slideInput">Jump to Slide (1-3):</label>
-        <input id="slideInput" type="number" min="1" max="3" required placeholder="1-3">
-        <button type="submit">Go</button>
-    </form>
-
-    <p id="msg">Showing Image 1 of 3</p>
-
-    <script>
-        const images = ["image1.jpg", "image2.jpg", "image3.jpg"];
-        let currentIndex = 0;
-        let autoSlideTimer = null;
-
-        function updateSlider(statusText) {
-            const img = document.getElementById("myImage");
-            const select = document.getElementById("imageSelect");
-            img.src = images[currentIndex];
-            img.alt = "Slide " + (currentIndex + 1);
-            select.value = images[currentIndex];
-            document.getElementById("msg").textContent =
-                statusText || ("Showing Image " + (currentIndex + 1) + " of " + images.length);
-        }
-
-        function next() {
-            currentIndex = (currentIndex + 1) % images.length;
-            updateSlider();
-        }
-
-        function previous() {
-            currentIndex = (currentIndex - 1 + images.length) % images.length;
-            updateSlider();
-        }
-
-        function mouseOver() {
-            document.getElementById("msg").textContent =
-                "Mouse is on the image (Image " + (currentIndex + 1) + " of " + images.length + ")";
-        }
-
-        function mouseOut() {
-            document.getElementById("msg").textContent =
-                "Showing Image " + (currentIndex + 1) + " of " + images.length;
-        }
-
-        function changeImage(image) {
-            const idx = images.indexOf(image);
-            if (idx !== -1) {
-                currentIndex = idx;
-                updateSlider("Selected Image " + (currentIndex + 1) + " via dropdown");
-            }
-        }
-
-        function jumpToSlide(event) {
-            event.preventDefault();
-            const num = parseInt(document.getElementById("slideInput").value, 10);
-            if (num >= 1 && num <= images.length) {
-                currentIndex = num - 1;
-                updateSlider("Jumped to Image " + num + " via form submit");
-            }
-        }
-
-        function startAutoSlide() {
-            if (autoSlideTimer === null) {
-                autoSlideTimer = setInterval(function() {
-                    currentIndex = (currentIndex + 1) % images.length;
-                    updateSlider("Image changed automatically (" + (currentIndex + 1) + "/" + images.length + ")");
-                }, 3000);
-            }
-        }
-
-        function toggleAutoSlide() {
-            const btn = document.getElementById("toggleBtn");
-            if (autoSlideTimer !== null) {
-                clearInterval(autoSlideTimer);
-                autoSlideTimer = null;
-                btn.textContent = "Resume Auto";
-                document.getElementById("msg").textContent = "Auto-slide paused";
-            } else {
-                btn.textContent = "Pause Auto";
-                startAutoSlide();
-            }
-        }
-
-        // One-time notification after 5 seconds using setTimeout
-        setTimeout(function() {
-            document.getElementById("msg").textContent =
-                "5-second timer triggered! Auto-slider active.";
-        }, 5000);
-
-        // Start automatic slide changes every 3 seconds using setInterval
-        startAutoSlide();
-    </script>
+<h2>My Image Slider</h2>
+<img id="myImage" src="image1.jpg"
+     width="300"
+     height="200"
+     onmouseover="mouseOver()">
+<br><br>
+<button onclick="previous()">Previous</button>
+<button onclick="next()">Next</button>
+<br><br>
+<select onchange="changeImage(this.value)">
+    <option value="image1.jpg">Image 1</option>
+    <option value="image2.jpg">Image 2</option>
+    <option value="image3.jpg">Image 3</option>
+</select>
+<p id="msg"></p>
+<script>
+function next() {
+    document.getElementById("myImage").src = "image2.jpg";
+}
+function previous() {
+    document.getElementById("myImage").src = "image1.jpg";
+}
+function mouseOver() {
+    document.getElementById("msg").innerHTML =
+    "Mouse is on the image";
+}
+function changeImage(image) {
+    document.getElementById("myImage").src = image;
+}
+// Change image after 5 seconds
+setTimeout(function() {
+    document.getElementById("myImage").src = "image3.jpg";
+}, 5000);
+// Change image every 3 seconds
+setInterval(function() {
+    document.getElementById("msg").innerHTML =
+    "Image is changing automatically";
+}, 3000);
+</script>
 </body>
 </html>
