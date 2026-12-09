@@ -30,3 +30,4 @@ echo "<a href='?update=1'>Update</a><br>";
 echo "<a href='?delete=1'>Delete</a><br>";
 mysqli_close($conn);
 ?>
+//sudo cp -rf ./student-crud-php /var/www/html/   
