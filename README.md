@@ -1,8 +1,8 @@
-# Computer Networks Lab Programs (Java)
+# Lab Programs (`ppp`)
 
-Java implementations of the Computer Networks lab exercises extracted and fixed from the lab documents.
+Implementations of the Computer Networks (Java) and Web Programming (HTML / JavaScript / PHP / MySQL) lab exercises extracted and fixed from the lab documents.
 
-## Programs
+## Computer Networks Lab Programs (Java)
 
 1. **CRC-CCITT (16-bit) Error Detection** — [`crc-ccitt/crc1.java`](crc-ccitt/crc1.java)
    - Computes the CRC codeword for input data bits and divisor bits, then verifies a received codeword for transmission errors.
@@ -54,3 +54,27 @@ Java implementations of the Computer Networks lab exercises extracted and fixed 
      # In another terminal:
      java UDPServer
      ```
+
+## Web Programming Lab Programs (HTML / JS / PHP / MySQL)
+
+1. **Interactive Image Slider / Carousel** — [`image-slider/index.html`](image-slider/index.html)
+   - Demonstrates JavaScript events (`onclick`, `onmouseover`, `onchange`, `onsubmit`) and timers (`setTimeout`, `setInterval`) with bundled sample slides (`image1.jpg`–`image3.jpg`).
+   - Run: open `image-slider/index.html` in a browser (or serve with `python3 -m http.server`).
+
+2. **Simple Quiz Application** — [`quiz-app/index.html`](quiz-app/index.html)
+   - Implements a multiple-choice quiz using JavaScript functions, arrays, objects, timed transitions, double-click prevention, and a restart option.
+   - Run: open `quiz-app/index.html` in a browser.
+
+3. **Fetch API User Directory** — [`fetch-api-users/index.html`](fetch-api-users/index.html)
+   - Fetches and renders user records dynamically from `https://jsonplaceholder.typicode.com/users` via the Fetch API without reloading the page.
+   - Run: open `fetch-api-users/index.html` in a browser.
+
+4. **PHP & MySQL Student CRUD** — [`student-crud-php/`](student-crud-php/)
+   - [`schema.sql`](student-crud-php/schema.sql) creates the `college` database and `student` table with an initial record.
+   - [`index.php`](student-crud-php/index.php) performs Create, Read, Update, and Delete operations using `mysqli` prepared statements.
+   - Run:
+     ```bash
+     mysql -u root < student-crud-php/schema.sql
+     php -S localhost:8000 -t student-crud-php
+     ```
+
