@@ -55,6 +55,24 @@ Implementations of the Computer Networks (Java) and Web Programming (HTML / Java
      java UDPServer
      ```
 
+6. **Leaky Bucket Algorithm** — [`leaky-bucket/LBA.java`](leaky-bucket/LBA.java)
+   - Simulates congestion control using the Leaky Bucket algorithm with configurable bucket capacity, output data rate, and incoming packet sizes.
+   - Run:
+     ```bash
+     cd leaky-bucket
+     javac LBA.java
+     java LBA
+     ```
+
+7. **Selective Repeat Protocol** — [`selective-repeat/SelectiveRepeat.java`](selective-repeat/SelectiveRepeat.java)
+   - Simulates the Selective Repeat sliding window protocol with per-frame acknowledgment handling and retransmission tracking.
+   - Run:
+     ```bash
+     cd selective-repeat
+     javac SelectiveRepeat.java
+     java SelectiveRepeat
+     ```
+
 ## Web Programming Lab Programs (HTML / JS / PHP / MySQL)
 
 1. **Simple Image Slider** — [`image-slider/index.html`](image-slider/index.html)
